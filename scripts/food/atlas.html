@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全球粮食供应链图谱 · FABIO 2013</title><style><!--STYLE--></style></head>
+<body><header><div class="brand"><svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff7dd"/><g fill="#27735d"><path d="M19 16Q10 9 20 3Q29 11 19 16M18 24Q8 24 7 13Q17 14 18 24M22 24Q32 24 33 13Q23 14 22 24M18 32Q8 32 7 22Q17 23 18 32M22 32Q32 32 33 22Q23 23 22 32"/><path d="M19 15h2v21h-2z"/></g></svg><div><h1>全球粮食供应链图谱</h1><small>国际贸易与农业生产网络</small></div></div>
+<nav><button id="atlas" class="active">供应链全景</button><button id="network">全网干预</button><button id="trade">国际贸易</button><button id="explore">生产网络</button><button id="simulate">冲击模拟</button></nav><div class="source"><b>FABIO · 2013</b><small>192 个国家和地区索引</small></div><button id="guide">读图指南</button></header>
+<main><section class="tools"><div class="search"><form id="query"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" placeholder="搜索国家、产品或工序，例如 中国大豆、乌克兰玉米、家禽养殖" autocomplete="off" aria-label="搜索全图"><button>搜索 ↵</button></form><div id="hits" hidden></div></div>
+<select id="tradeProduct" aria-label="贸易产品"></select><select id="tradeCountry" aria-label="贸易地区"></select><select id="tradeDirection" aria-label="贸易方向"><option value="both">进出口</option><option value="in">进口来源</option><option value="out">出口去向</option></select>
+<select id="country" aria-label="按国家和地区筛选"></select><select id="group" aria-label="按产品与工序分组筛选"></select>
+<div id="supplyTools" hidden><select id="areaPick" aria-label="定位国家或地区"></select><select id="mapPick" aria-label="全景连线类型"><option value="all">大宗与高依赖</option><option value="mass">大宗贸易</option><option value="dep">高依赖关系</option></select></div></section>
+<div id="supplyQuick" class="quick" hidden></div>
+<div id="netQuick" class="quick" hidden>
+  <b>对照实验</b>
+  <button data-do="net-case:0">大豆压榨与豆油</button>
+  <button data-do="net-case:1">乌克兰玉米与禽肉</button>
+  <button data-do="net-case:2">葵花籽油与油粕</button>
+  <button data-do="net-case:3">大豆断供与调货</button>
+  <button data-do="net-clear">清空干预</button>
+</div>
+<div id="tradeQuick" class="quick"><b>快速查看</b><button data-do="example:0">中国大陆进口大豆</button><button data-do="example:1">乌克兰出口玉米</button><button data-do="example:2">全球小麦贸易</button><button data-do="example:3">巴西 → 中国大陆的全部产品</button></div>
+<div class="quick" id="productionQuick"><b>快速追踪</b><button data-case="0">巴西大豆如何变成中国猪肉？</button><button data-case="1">乌克兰玉米与葡萄牙禽肉</button><button data-case="2">南亚的葵花籽油从哪来？</button></div>
+<section id="lab" hidden><label>生产地<select id="origin"></select></label><label>停产范围<select id="crop"></select></label><label>持续减产 <b id="percent">100%</b><input type="range" min="0" max="100" value="100" step="5" id="severity"></label><button id="run" class="primary">计算冲击</button><button id="stop">退出模拟</button></section>
+<div class="work"><article><div class="bar"><div><strong id="title">正在读取网络…</strong><span id="counts"></span></div><div class="actions"><select id="tradeLimit" aria-label="地图显示的线路数"><option value="10">前 10 条</option><option value="20">前 20 条</option><option value="50">前 50 条</option><option value="100">前 100 条</option><option value="0">全部线路</option></select><button id="back" title="上一步（Esc）">↶ 上一步</button><button id="home">返回全图</button><button id="fit">适配</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="wide" aria-label="展开画布" title="展开或收起画布">⛶</button></div></div>
+<div id="viewport"><svg id="graph" width="100%" height="100%" role="group" aria-label="供应链网络，点选节点或连线查看详情"><defs id="defs"></defs><g id="world"></g></svg>
+<canvas id="netCanvas" hidden aria-label="按地区排列的产品与工序全网。可用上方搜索和地区选择定位节点。"></canvas>
+<div id="loading">正在加载 701,053 条关系…</div><div id="tip" hidden></div><div id="scale"></div></div>
+<div class="key" id="legend"></div><div class="foot"><span id="hint">拖动平移与调整节点 · 滚轮缩放 · 点击节点或连线查看详情</span><button id="save">导出当前图 SVG ↓</button></div></article>
+<aside><div id="result" hidden></div><section id="panel"></section></aside></div>
+<footer><span>数据来源　<a href="https://doi.org/10.1038/s43016-023-00771-4" target="_blank" rel="noopener">Laber et al. · Nature Food 2023 ↗</a>　<a href="https://github.com/L-MoNi/shock-propagation-food-supply" target="_blank" rel="noopener">FABIO 模型数据 ↗</a>　CC BY 4.0</span><span>650,545 条跨国贸易记录　/　50,508 条生产关系</span></footer></main>
+<dialog id="help"><button id="close" style="float:right">关闭 ×</button><h2>如何读这张图</h2>
+<h3>全网干预</h3><p>每个地区左侧的圆点代表产品，右侧的方块代表工序。放到上方主链的节点从点阵中移出，每个编号只出现一次。点击小地区放大，点选节点查看全部上游、下游。可搜索「中国大豆压榨」或 P4467。侧栏点贸易箭头可对该笔交付施加干预。顶部选择显示的连边，全部边以浅色背景绘制，放大后请点节点查看方向。显示设置不参与计算。</p>
+<p>点「平铺全网」让各地区以相同大小排列。放大时在小点上悬停可读全名。点「以此为中心展开主链」会把当前节点放到上方，每侧最多显示两个国内邻居，并尝试加入相关产品的主要进出口伙伴。邻居按首轮量排序，同一节点只提升一次，选中的贸易边优先。全部直接关系仍可在侧栏翻页。背景以线条通过的密度着色，不表示流量大小。</p>
+<p>每个示例载入两个独立情景，点「清空干预」可从基准开始。选中节点或贸易边，调整削减比例并写入 A 或 B。两列分别与同轮无冲击基准比较，颜色可在两方案间切换。工序干预同时减少该工序的所有产出，产品干预减少本地生产端供给（首轮含库存项），贸易干预只减少指定方向的交付。默认不重新分配投入和出口。工序和贸易干预为本项目扩展。</p>
+<p>选中贸易边后，还可比较第三国调货。A 仅削减交付，B 在同样冲击下，令另一供应商将原本发往其余市场的同品出口按相同比例转向目标市场。每轮保持该供应商的出口份额总和，后续供给可随反馈变化。负损失表示可用量高于基准。此假设不考虑合同、运力、运价或各方意愿。</p>
+<h3>供应链全景</h3><p>每个进口地保留单品吨数最大的来源和单品直接供应占比最高的来源，重合时合并。吨数比较排除活体。每条线以直接供应占比最高的商品为代表，百分比为该来源的商品供应量除以进口地同种商品的初始可用量。入选理由与代表商品可能不同。将鼠标移到国家或线路上查看细节，点选国家可查找未在首屏显示的贸易伙伴。</p>
+<p>放大地图后，标签会列出直接供应占比靠前的几种商品。点选商品或贸易箭头进入局部网络。圆形是某地的产品，方框是当地的生产过程。点产品展开双向贸易和本地生产，点过程看投入和全部产出。画面拥挤时可以「聚焦」到选中节点，再点「适配」看完整结构。</p>
+<p>商品侧栏列出一个方向的全部商品。固定一条或多条路径再切换商品，虚线表示其他固定路径独有的边。返回全景保留地图视角和固定路径，可点「继续追踪」回到最近的探索。刷新或关闭页面会清空本次操作。</p>
+<p>进出口各按该方向的贸易量、投入按本过程投入量、生产用途按该产品用于生产的总量计算覆盖率。每组先显示累计达到 90% 的项目，最多 8 项，过程产出全部展示。点选和固定的路径始终保留。覆盖率仅反映视图中可见的流量，不代表中断后的损失。</p>
+<h3>国际贸易</h3><p>选择单品时，节点表示国家或地区，箭头从出口地指向进口地，线宽随该产品首轮贸易量的平方根增加。首轮贸易量等于出口地初始可用量 × 出口分配比例 × 对该目的地的出口份额。底图使用 Natural Earth 陆地轮廓，点位来自 FABIO 资料。曲线只表示供需方向，不代表运输路线。「世界其他地区」放在图下方。</p>
+<p>选择「全部产品」时，同一对地区同一方向的贸易合并，按有正流量的产品种类数排序，不跨单位相加。极小流量也会计入。右栏可逐条查看和下载筛选范围内的所有关系，地图默认展示前 20 条。点击国家可按贸易伙伴找线路，点击线路可查看反向贸易和各产品明细。超过 260 条时，其余路线合并为细线背景，仍可从右侧列表逐一选中。国别颜色按该产品全球净流向计算。</p>
+<h3>生产网络</h3><p>先选「快速追踪」中的一条路径，或在全图中点选一个产品。产品圆点和工序菱形按主题分组，分组仅用于排版。全图把同类工序与产品跨地区合并，展示不同产品和工序之间的联系。同一产品的跨国贸易在地图中展开。</p>
+<h3>查找与追踪</h3><p>输入国家、产品、工序、中英文名或编号，例如 I4732。点击节点看记录，再点一次展开该节点的上下游。点击边看具体方向、份额分母和首轮数量。拖动画布平移，滚轮或双指缩放。用上一步回溯。</p>
+<h3>数据口径</h3><p>模型来自 FABIO 2013 年供给使用表，按国家或地区汇总。共 24,000 个产品位置与 22,656 个工序位置，含历史地区代码。贸易覆盖 185 个地区，加入波多黎各的国内生产后有 186 个地区。全网干预额外标出 9 个只有初值或库存、没有连边的产品。图中实物量为模型首轮推算值，活畜与农产品的单位不同。不能沿着路径追溯某批原料的确切去向。</p>
+<p>贸易矩阵给出出口分配。全景和局部贸易线上的百分比表示直接供应占比，点线可查看占出口量和进口量的比例。投入边表示生产用途中的分配，产出边表示转换系数或模型外生数量。极小非零关系也计入总数。完整直接邻居可在节点详情中展开。首轮库存调整单独计入可用量。</p>
+<h3>模拟口径</h3><p>按原文方法将指定地区的生产端供给连续削减十轮，仍允许进口。每轮先用上一轮的可用量计算生产和进口，首轮加入初始库存调整后对生产端施加冲击。损失率为 1 − 冲击可用量 / 同轮基准可用量。计算覆盖全网，与当前画布筛选无关。假定贸易和生产配比固定，不模拟价格、临时替代或新建产能。结果是情景推演，不代表实际历史损失。</p>
+<p>原始输入和研究代码由 Laber 等公开。中文索引、分组、路径示例与交互模拟为本项目整理。<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></dialog>
+<script id="payload" type="application/octet-stream"><!--DATA--></script>
+<script>const M=<!--META-->;</script><script><!--LOGIC--></script></body></html>

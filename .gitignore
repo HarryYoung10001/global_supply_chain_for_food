@@ -1,0 +1,24 @@
+# Publish the atlas only. Keep other local projects and notes outside Git.
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/README.md
+!/data/
+/data/*
+!/data/fabio_2013/
+!/outputs/
+/outputs/*
+!/outputs/food_network.html
+!/outputs/food_graph.zip
+!/outputs/food_*.png
+!/scripts/
+/scripts/*
+!/scripts/food/
+/scripts/food/regional_trade.py
+/scripts/food/targeted_protection.py
+/scripts/food/trade_robustness.py
+__pycache__/
+*.pyc
+.env*
+node_modules/

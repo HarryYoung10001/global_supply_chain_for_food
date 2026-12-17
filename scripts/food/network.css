@@ -1,0 +1,82 @@
+/* Whole-network canvas and side-by-side intervention controls. */
+#graph[hidden],.network #graph{display:none}
+#netCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#netCanvas:active{cursor:grabbing!important}
+.network #scale{bottom:2px;left:auto;right:5px;font-size:11px}
+.network #viewport{background:#f4f8f4}
+.network .work{--height:max(655px,calc(100dvh - 246px))}
+.network #netQuick button:last-child{margin-left:auto}
+.network #netQuick .sel{background:#dcefe5}
+.network .bar{padding:8px 12px;gap:4px}
+.network .bar span{margin-left:7px}
+.network .actions{flex-wrap:wrap}
+.network .actions button{padding:5px 8px}
+.network #netFlat{color:var(--accent);font-weight:600}
+.network aside{width:clamp(332px,25vw,390px);scrollbar-gutter:stable}
+.network #panel{padding:15px 16px}
+.network h2{font:650 20px/1.35 "Microsoft YaHei",sans-serif;letter-spacing:0}
+.network .kicker{margin-bottom:4px}
+.network .netCenter{display:block;margin:4px 0 0}
+.network .key{gap:13px;font-size:12px}
+.network .netEditor{background:#eef4eb;padding:10px 12px;margin:12px 0;border-radius:8px;font-size:13px}
+.network .netEditor input{width:100%;padding:0;margin:6px 0;accent-color:#1d705c}
+.netEditor strong,.netItem b:first-of-type{color:#ab3a24}
+.netEditor .tabs{margin:0 0 5px}
+.netEditor small{display:block}
+.netPolicy{border-top:1px solid #d3e2d5;margin-top:8px;padding-top:6px;color:#186153}
+.netPolicy summary{cursor:pointer;font-weight:600}
+.netPolicy label,.netPolicy select{display:block;width:100%;margin-top:5px}
+.netPolicy button{margin:8px 0}
+.netNote{font-size:12px;color:#265f8c;margin-left:26px}
+.netPlan,.netNeighbor,.netLinks{display:flex;align-items:center;font-size:12px;gap:6px}
+.netPlan{margin:6px 0;line-height:1.55}
+.netPlan b{border-radius:4px;text-align:center;background:#fbe5da;color:#a93e2e;width:20px;flex-shrink:0}
+.netPlan+.netPlan b{background:#dfedf8;color:#2c6794}
+.netPlan span,.netNeighbor>.row{flex:1}
+.netRound{margin:12px 0 5px}
+.netRound select{font-size:12px;padding:4px 8px}
+.netItem{display:grid;grid-template-columns:1fr 54px 54px;gap:4px;align-items:center;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid #e1ebe4;font-size:13px;border-radius:0;padding:5px 1px;white-space:normal}
+.netItem b{text-align:right;color:#245e90;font-size:12px}
+.netHead{font-size:12px;background:#f1f5ef;color:#536c62}
+.netValues{font-size:12px;background:#f5f7f4;padding:6px 3px;color:#49675b}
+.netLinks{justify-content:space-between;margin:6px 0}
+.netNeighbor .row{font-size:13px}
+.netNeighbor .row em:empty{display:none}
+#netNode{width:100%;margin-top:7px}
+@media(min-width:821px) and (max-width:1220px){
+  header{gap:10px}
+  header nav{margin-left:0;gap:1px}
+  header nav button{padding:8px}
+  .network .bar span{display:block;margin-left:0}
+  .network aside{width:313px}
+  .network #panel{padding:12px}
+}
+@media(min-width:821px) and (max-width:1010px){
+  header .source{display:none}
+  header #guide{margin-left:auto}
+  header nav button{font-size:13px;padding:6px}
+  .network #netEdges,.network #netArea{max-width:23%;padding:5px;font-size:12px}
+  .network .key{gap:6px}
+}
+@media(max-width:820px){
+  .network aside{width:100%}
+  .network article{height:clamp(455px,66dvh,615px)}
+  .network #netQuick{display:flex;overflow:auto}
+  .network #netQuick button{padding:6px 8px}
+  .network .key{gap:5px 10px}
+  .network #netArea,.network #netEdges{max-width:50%;width:45%}
+  .network .bar span{margin-left:0}
+  .network .foot span:after{content:"双指缩放 · 点击地区放大"}
+  header nav{gap:1px}
+  header nav button{padding:6px;font-size:12px}
+}
+@media(max-width:558px){
+  header nav button{padding:6px 1px;font-size:12px}
+  .network .actions button{font-size:12px;padding:5px 4px}
+  .network .actions{gap:2px}
+  .network .actions button:nth-last-child(-n+3){width:25px}
+  .network .bar span{font-size:10px;margin-left:5px}
+  .network .key{font-size:11px}
+  .network .bar strong{font-size:13px}
+  .network .foot{font-size:11px}
+}

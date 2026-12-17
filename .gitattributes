@@ -1,0 +1,5 @@
+* text=auto eol=lf
+/data/fabio_2013/** -text
+/outputs/food_network.html -text
+*.zip binary
+*.png binary

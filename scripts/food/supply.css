@@ -1,0 +1,93 @@
+/* Geographic and topological views share the atlas toolbar and viewport. */
+#supplyTools{display:flex;gap:8px;align-items:center}
+#supplyTools select{max-width:none;min-width:158px}
+.supply .work{--height:max(600px,calc(100dvh - 245px))}
+.supply .bar{gap:7px}
+#sCenter{color:#21644f}
+#sCenter:hover{background:#e2f2e7}
+.supply #viewport{background-color:#f7faf7}
+.supply.inMap #viewport{background:#eef5f6}
+.supply #world text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.supply #world [data-i]:focus-visible,.supply #world [data-l]:focus-visible{outline:2px solid #185c4a}
+.supply #world .s-country:hover circle:first-child,.supply #world .s-vertex:hover>circle,.supply #world .s-vertex:hover rect{stroke:#103e35;stroke-width:2.6}
+.supply #world [data-edge]:hover path:nth-child(2){stroke:#103e35;stroke-width:3.6}
+.supply #world [data-pair-label]:hover>rect{fill:#f1f8ee}
+.supply #world [data-good]:hover>rect{fill:#ffecc7}
+.supply #world [data-good] text{pointer-events:none}
+.supply .key{gap:9px 16px}
+.supply .key .s-line{width:22px;height:3px;border-radius:1.5px}
+.supply .key .s-box{width:14px;border-radius:2px}
+.supply .s-end{color:#42645d;margin-left:auto}
+.supply .s-crumb{background:#e2f0e6;color:#145645;border-color:#b5d8c8}
+.supply .s-div{color:#8ba097;margin:0 4px}
+.supply .s-pins{color:#155d50;margin-left:auto}
+.supply .s-pin{border:1px solid #7da995;color:#135c4f}
+.supply aside{width:clamp(328px,25vw,396px);scrollbar-gutter:stable}
+.supply #panel{padding:17px 18px}
+.supply #panel h2{font:650 21px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0}
+.supply #panel h3{margin:12px 0 7px}
+.supply #panel .grid b{font-size:16px}
+.supply #panel input{min-width:0}
+.supply #panel small{line-height:1.45}
+.supply .s-tabs{margin:0 0 17px;display:flex;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.supply .s-tabs button{font-size:13px;padding:6px 4px}
+.supply .s-route{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:11px 1px;white-space:normal;color:var(--ink)}
+.supply .s-route .spread+ .spread,.s-current .spread+ .spread{font-size:13px;color:#4c665f;margin-top:4px}
+.supply .s-route small{font-weight:600;white-space:nowrap}
+.supply .s-route strong,.s-product strong{font-weight:600;color:#195b52}
+.supply .s-route:hover,.supply .s-product:hover,.supply .s-branch-row:hover,.supply .s-pinrow:hover{background:#eff6ef}
+.s-strip{background:#e2ece6;height:4px;border-radius:3px;margin:6px 0 2px;overflow:hidden}
+.s-strip i{display:block;height:100%;border-radius:3px}
+.s-current{background:#eaf3ec;padding:10px 12px 9px;border-radius:8px;margin:13px 0 10px}
+.s-current .s-strip{margin:8px 0}
+.s-sources{border-top:1px solid #cadfd2;padding-top:6px;margin-top:6px;font-size:12px;line-height:1.65;color:#345b50}
+.s-notice{font-size:12px;color:#885222;background:#fbf2e1;margin:8px 0;padding:7px 9px;border-radius:6px}
+#sFilter{width:100%;font-size:13px;background:#fff;margin-bottom:6px}
+.s-product,.s-pinrow,.s-branch-row,.s-buttons{display:flex;align-items:center;gap:8px}
+.s-product,.s-pinrow,.s-branch-row{border-bottom:1px solid #e4ede6;padding:0 4px}
+.s-product.s-active{background:#e5f2e9;box-shadow:inset 3px 0 #218463}
+.supply .s-rowname{white-space:normal;overflow-wrap:anywhere;text-align:left;min-width:0;flex:1;display:block;padding:9px 3px;border:0;background:none;font-size:13px}
+.supply .s-rowname b{font-weight:600}
+.supply .s-rowname small{display:block;margin-top:2px}
+.supply .s-toggle{font-size:12px;padding:5px 6px;min-width:51px}
+.supply .s-toggle[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.supply .s-branch{padding:14px 0 4px;border-top:1px solid var(--line);margin-top:12px}
+.supply .s-coverage{font-size:13px;margin-top:6px;color:#186253}
+.supply .s-more{font-size:12px;color:#526f66}
+.supply .s-buttons{gap:5px;flex-wrap:wrap;margin:8px 0}
+.supply .s-buttons button{font-size:12px;padding:6px 8px;flex:1}
+.supply .s-branch-row .link,.supply .s-pinrow .link{min-width:47px;text-align:right;white-space:normal}
+.supply .s-branch-row .s-rowname{padding:6px 0}
+.supply .s-branch-row .s-rowname:hover{text-decoration:underline}
+@media(max-width:1150px){
+  header{gap:10px}header nav{margin-left:0;gap:4px}header nav button{padding:7px 11px}.brand h1{font-size:21px}
+  .supply aside{width:298px}.supply .bar span{display:block;margin:1px 0}
+  .supply #panel{padding:14px}.supply .key{gap:5px 11px}
+}
+@media(max-width:955px){header .source{display:none}#supplyTools select{min-width:0;width:148px}#supplyTools select:last-child{width:135px}}
+@media(max-width:820px){
+  .supply aside{width:100%;max-height:none}
+  .supply article{height:clamp(480px,69vh,690px)}
+  #supplyTools{width:100%}#supplyTools select{flex:1;min-width:0;width:42%;max-width:none}
+  .supply .s-end{margin-left:0}.supply .s-rowname{padding:11px 4px}
+  .supply .s-toggle{min-height:36px}
+  .supply .bar span{display:inline;margin-left:6px}
+  .supply #supplyQuick{display:flex;flex-wrap:wrap;overflow:visible}
+  .supply #supplyQuick b{display:block;white-space:normal}
+  .inMap #supplyQuick b{display:none!important}
+  .supply .foot span:after{content:"双指缩放 · 详情见下方"}
+  .supply .s-tabs{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0}
+}
+@media(max-width:558px){
+  header nav{gap:2px}header nav button{font-size:12px;padding:7px 3px}
+  .supply .bar{gap:5px}.supply .bar strong{font-size:13px}.supply .bar span{font-size:11px}
+  .supply .actions button{font-size:12px;padding:6px 5px}.supply .actions{gap:4px}
+  .supply .actions button:nth-last-child(-n+3){width:27px}
+  .supply .key{font-size:11px}.supply .key .s-line{width:15px}
+  .supply .s-div{display:none}.supply .quick button{font-size:12px;padding:6px}
+  .supply #supplyQuick b{font-size:12px;flex-basis:100%;order:3}
+  .supply.inMap article{height:400px}
+  .supply:not(.inMap) article{height:clamp(455px,63dvh,565px)}
+  body.supply.wide:not(.inMap) article{height:100dvh}
+  body.supply.wide article{height:100dvh}
+}
