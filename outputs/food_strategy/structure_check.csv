@@ -1,0 +1,7 @@
+﻿objective,category,safe,conflict,pure,fine_fail,contest_at_NE,costly,retry_worse,feasible_global_harm
+prod,slack,0,39,371,15,0,0,0,74
+prod,tight,0,40,361,80,190,40,32,55
+raw,slack,371,0,371,0,0,0,0,0
+raw,tight,371,0,371,24,175,36,0,0
+terminal,slack,0,75,371,25,0,0,0,125
+terminal,tight,0,36,358,108,200,40,34,61

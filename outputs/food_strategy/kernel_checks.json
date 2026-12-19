@@ -1,0 +1,12 @@
+[
+  {
+    "crop": "maize",
+    "max_full_error": 2.384185791015625e-07,
+    "diagnostics": 1650
+  },
+  {
+    "crop": "soy",
+    "max_full_error": 2.9802322387695312e-08,
+    "diagnostics": 576
+  }
+]

@@ -6,6 +6,14 @@
 
 ![全球粮食供应链全景](outputs/food_supply_world.png)
 
+## 进口国保供与全球短缺
+
+[阅读研究结论](outputs/food_strategy/README.md) · [查看六阶段报告](outputs/food_strategy/index.html) · [浏览 742 个模拟情景](outputs/food_strategy/explorer.html) · [复现说明](outputs/food_strategy/复现说明.md)
+
+本版以 2013 年生产贸易网络为基础，比较分散采购、联合采购与全球协调。两个 HTML 文件下载后可在本地浏览器中打开。模拟结果与 2014–2024 年的历史事件检验分开报告。
+
+玉米逐地区账本使用 Git LFS。安装 Git LFS 后，在本分支根目录运行 `git lfs pull`，再用包含 NumPy、pandas、SciPy 和 PyArrow 的 Python 3.12 环境运行 `python -B scripts/food_strategy/run.py --verify`，即可核验结果。完整重算还需要复现说明中列出的本地资料，论文原件、早期实验存档和同学的原始交付文件均未随本版发布。
+
 ## 从巴西大豆开始
 
 1. 在「供应链全景」搜索“巴西→中国”，点开大豆，查看中国大陆的进口来源和国内用途。

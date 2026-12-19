@@ -1,0 +1,46 @@
+{
+  "input_sha256": {
+    "data/faostat/derived/TM.parquet": "62851731039cbffe102bba727d00bb439f43f61b5417193b6c5276348d531da2",
+    "data/faostat/derived/QCL.parquet": "cf69d83188e0e13e70ac47c063a1ea306c540532b40b980d5ef7adf2fa1425ff",
+    "data/faostat/derived/regions.csv": "fc7f7fc2fa80f5ef7b3d1f9a037705cfde90bc5c35416cd5cd91e0aee0957b74",
+    "outputs/food_robustness/integrated/FBS.parquet": "47470cb3def1ef7496a3ec5f815d5b261e85b2be638453d60640a1fa2a155542",
+    "outputs/food_robustness/integrated/validation.parquet": "5275c801fec313fea2e5a73fd2e0243ab013deaaa7aa73f6d6eea0e251cf12d1",
+    "outputs/food_robustness/integrated/candidate_events.csv": "88626ce4ca61969c9c1cc8e4dc0c14657e2efaa149ee337614be276b107e34ab",
+    "outputs/food_robustness/integrated/event_register.csv": "403bd8583bc1c41834456013fa88c61f336f3ad5739ece15282c5475a0483f08",
+    "outputs/food_robustness/integrated/event_scores.csv": "477435bebc850a2b00e8fb5fcafd11ccc1fe977b7c69c78bc280a50f00aabcb0",
+    "data/fabio_2013/input/sparse_trade.mtx": "c70dda0da470053bd4dd66f3fc499aa3c927b3a5c0332762d656f77c0a91698c",
+    "data/fabio_2013/input/sparse_nu.mtx": "923b55875cc738cb8a477f59327df506dc4e1b57eef5b830be27b8da6cd10d89",
+    "data/fabio_2013/input/sparse_alpha.mtx": "36465048efb6d38fc97b5558cee95ec2ce8e8db6cad19ce299aaba6da4176de4",
+    "data/fabio_2013/input/sparse_beta.mtx": "375b8335007e3ef9837d2c5373978f2c61750f1f3bd176bdbc5c915eb62c9109",
+    "data/fabio_2013/input/sparse_eta_prod.mtx": "33288cdb1423ae8b675e426a5b93aaec2fd8921566df149cad319b15d805c376",
+    "data/fabio_2013/input/sparse_eta_exp.mtx": "a26c1ce25c7efa3e8abccec26bbc31903f54cba8c10cfc6c8d49787769a71642",
+    "data/fabio_2013/input/sparse_x0.mtx": "0c6beb3bf5cf65922417fbb7252390c3b43255a041c1c16a7db04f519edcda55",
+    "data/fabio_2013/input/sparse_startstock.mtx": "d8c51348763b5d1408dc5376153b7cdeebdcf9fb2e5f9afbded7ce6c36803ef6"
+  },
+  "source_years": 58,
+  "no_export_decline": 16,
+  "events": 28,
+  "recreated_event_rows": 77,
+  "recreated_market_rows": 24393,
+  "fixed_raw_scores": 11516,
+  "max_fixed_raw_error": 4.9995146911285815e-11,
+  "reproduced_event_scores": 381,
+  "checks": [
+    "candidate and event registration",
+    "market index",
+    "direct dependence",
+    "observed, expected, positive and signed supply loss",
+    "tie weights",
+    "legacy sample size, Spearman and top quintile",
+    "proxy displacement balance",
+    "legacy raw fixed network vs independent propagation in levels"
+  ],
+  "reused": [
+    "network (raw cross-checked)",
+    "adjusted",
+    "average",
+    "geometric",
+    "bottleneck",
+    "weighted"
+  ]
+}

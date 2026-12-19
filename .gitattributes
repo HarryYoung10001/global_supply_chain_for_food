@@ -3,3 +3,9 @@
 /outputs/food_network.html -text
 *.zip binary
 *.png binary
+# Preserve byte-for-byte study results for the SHA-256 manifest.
+/outputs/food_strategy/*.csv -text
+/outputs/food_strategy/*.json -text
+/outputs/food_strategy/*.html -text
+/outputs/food_strategy/*.parquet binary
+/outputs/food_strategy/regions_maize.parquet filter=lfs diff=lfs merge=lfs -text

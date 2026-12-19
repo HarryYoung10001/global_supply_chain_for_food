@@ -1,0 +1,127 @@
+{
+  "matched_legacy_manifest": {
+    "outputs/food_robustness/integrated/scenarios.parquet": "eefb3b00ed938ce901feabe5d58c3b96871e2c278f535d9af472c38183ad15f0",
+    "outputs/food_robustness/integrated/rounds_case.parquet": "32fb95a8d7f472685b2bcd705814bfe8dfcfa894371eafd927d29d595430850c",
+    "outputs/food_robustness/integrated/cases.csv": "72397ae4ae15fabb35f82cbe5722dcc037037861886b360f93be763a05490a8e",
+    "outputs/food_robustness/integrated/results.parquet": "3ffd237450f260ff37194a44c292338c78d5ccf69febeea87bbc338acb83fc01",
+    "outputs/food_robustness/integrated/validation_summary.csv": "3c7adfc296fba66aa558dcc3c3ccbbdfc165d1a3c14794c6f0101dbaf45ad638",
+    "outputs/food_robustness/integrated/paper.md": "c34b86744d48c03a447a019103eda2181c15f1e4fa718c342196522c1348f803",
+    "outputs/food_robustness/integrated/ledger/nodes_6030.parquet": "fee1d2ee10d4454a7ff2aec7b6734f5faa7ba320d6271e6a4c6381fcd73af84b",
+    "outputs/food_robustness/integrated/ledger/flows_6030.parquet": "67364a5d6b19a67ee8fc989e211447ee57248561ff8f5d58ed0e726a2b2b9922",
+    "outputs/food_robustness/integrated/ledger/nodes_6031.parquet": "363a61b5615dad929ff743f0a7981c128f360425d9b9ae45f3154495f109d535",
+    "outputs/food_robustness/integrated/ledger/flows_6031.parquet": "653b0f88aa272d643a1f6d392a3fb90f1fabd62fa2e6b28d759180b375074f91",
+    "scripts/food_integrated/engine.py": "fbda613b6e77c3321505ffbd4f742b3eda03006fd709524edfd37cc0ca9570a1",
+    "scripts/food_integrated/experiments.py": "e7cbac3c453e0ee589728c684a10eb4f1856807bef8837183a1df39e9cfb19cf",
+    "scripts/food_integrated/analysis.py": "7d9e46090e134b3cb683e045866de1cf240f83765d8851ecdc49f27958c805b1"
+  },
+  "matched_paper_catalog": {
+    "P15": [
+      "02_production_and_supply_chains/2022_Pichler_Forecasting_Pandemic_Shocks.pdf",
+      "aed8bb3f4317c91cf66ee61baec71eb335b2998158a57b0b8f6a420646748323"
+    ],
+    "P19": [
+      "03_trade_food_and_energy/2023_Laber_Ukraine_Shock_Multilayer_Food_Network.pdf",
+      "7415681626445e3bd72477f0fc210b07475e7bf9ec8fc851bfac5d165fe37b19"
+    ],
+    "P20": [
+      "03_trade_food_and_energy/2024_Baum_Adaptive_Shock_Compensation_Food_Network.pdf",
+      "32ca918b83f4d5361cead4b415e2953f9bf6f12ac9d849ff66af1478d425e8e9"
+    ],
+    "P49": [
+      "07_supply_chain_structural_interventions/02_formation_and_resilience/2026_Elliott_Jackson_Disruptions_Globalization.pdf",
+      "b9932ae33a018108b48d64e34b069d4ee9feba0ad0ba42f74fb9a9db5d44ac5a"
+    ]
+  },
+  "current_input_hashes": {
+    "data/fabio_2013/input/sparse_alpha.mtx": "36465048efb6d38fc97b5558cee95ec2ce8e8db6cad19ce299aaba6da4176de4",
+    "data/fabio_2013/input/sparse_beta.mtx": "375b8335007e3ef9837d2c5373978f2c61750f1f3bd176bdbc5c915eb62c9109",
+    "data/fabio_2013/input/sparse_eta_exp.mtx": "a26c1ce25c7efa3e8abccec26bbc31903f54cba8c10cfc6c8d49787769a71642",
+    "data/fabio_2013/input/sparse_eta_prod.mtx": "33288cdb1423ae8b675e426a5b93aaec2fd8921566df149cad319b15d805c376",
+    "data/fabio_2013/input/sparse_nu.mtx": "923b55875cc738cb8a477f59327df506dc4e1b57eef5b830be27b8da6cd10d89",
+    "data/fabio_2013/input/sparse_startstock.mtx": "d8c51348763b5d1408dc5376153b7cdeebdcf9fb2e5f9afbded7ce6c36803ef6",
+    "data/fabio_2013/input/sparse_trade.mtx": "c70dda0da470053bd4dd66f3fc499aa3c927b3a5c0332762d656f77c0a91698c",
+    "data/fabio_2013/input/sparse_x0.mtx": "0c6beb3bf5cf65922417fbb7252390c3b43255a041c1c16a7db04f519edcda55",
+    "data/fabio_2013/input/country-index.csv": "1496d4cc5814e4ef7affcc6e8c97bf3b63d264e93e05c867c80a46680c3cb82a",
+    "data/fabio_2013/input/item-index.csv": "cdb0958fe1719e451530216b4648597229e11e8ecdb4ff5a0e1660d7f5188c23",
+    "data/fabio_2013/input/process-index.csv": "8f0281f951c50fdc025a28d39df1741231e392800ed2da8ed8a21deceb02f006",
+    "reference/food/43016_2023_771_MOESM1_ESM.pdf": "5035ac98067db125685421a460e29997521bef5602f8080c6b76b7f390190e52"
+  },
+  "checks": {
+    "6030": {
+      "round_max_abs_errors": {
+        "blocked": 1.862645149230957e-09,
+        "buy": 4.656612873077393e-10,
+        "lost": 4.656612873077393e-10,
+        "sale": 2.3283064365386963e-10,
+        "release": 1.7826096154749393e-08,
+        "parked": 1.862645149230957e-09,
+        "stock_open": 7.450580596923828e-08,
+        "stock_close": 7.450580596923828e-08,
+        "buyer": 4.0245584642661925e-16,
+        "others": 2.7474015951156616e-08,
+        "gap": 5.681067705154419e-08,
+        "net": 5.587935447692871e-08,
+        "raw": 2.0816681711721685e-16,
+        "raw_base": 0.0,
+        "terminal_gap": 5.718902684748173e-09,
+        "china_terminal": 9.82287168271867e-17,
+        "buyer_t": 2.9802322387695312e-08
+      },
+      "ledger_max_abs_error": 7.450580596923828e-08
+    },
+    "6031": {
+      "round_max_abs_errors": {
+        "blocked": 0.0,
+        "buy": 0.0,
+        "lost": 0.0,
+        "sale": 0.0,
+        "release": 0.0,
+        "parked": 0.0,
+        "stock_open": 0.0,
+        "stock_close": 0.0,
+        "buyer": 1.942890293094024e-16,
+        "others": 8.69658833835274e-09,
+        "gap": 1.4901161193847656e-08,
+        "net": 1.4901161193847656e-08,
+        "raw": 5.551115123125783e-17,
+        "raw_base": 0.0,
+        "terminal_gap": 4.540197551250458e-09,
+        "china_terminal": 9.71445146547012e-17,
+        "buyer_t": 1.4901161193847656e-08
+      },
+      "ledger_max_abs_error": 1.4901161193847656e-08
+    },
+    "6037": {
+      "round_max_abs_errors": {
+        "blocked": 0.0,
+        "buy": 0.0,
+        "lost": 0.0,
+        "sale": 0.0,
+        "release": 6.471964297816157e-09,
+        "parked": 0.0,
+        "stock_open": 1.4901161193847656e-08,
+        "stock_close": 1.4901161193847656e-08,
+        "buyer": 2.0816681711721685e-16,
+        "others": 1.4488364286080468e-08,
+        "gap": 2.1420419216156006e-08,
+        "net": 2.0489096641540527e-08,
+        "raw": 7.979727989493313e-17,
+        "raw_base": 0.0,
+        "terminal_gap": 6.868503987789154e-09,
+        "china_terminal": 1.0755285551056204e-16,
+        "buyer_t": 1.4901161193847656e-08
+      },
+      "ledger_max_abs_error": null
+    }
+  },
+  "atol": 2e-06,
+  "rtol": 1e-09,
+  "rounds": 30,
+  "country_rows": 5760,
+  "output_hashes": {
+    "audit_rounds.csv": "6309cc1b6e8926a91fb0bc8e6b9d0426f19288e375045b20430a0163746d532f",
+    "audit_locations.csv": "b1e06adb1e867adfedbbf16556b68c9f3c9f370e9df1bb2df22a2651e3ef1839",
+    "audit_summary.csv": "c9edf93e1e144399ea5599436e7d2787bca7f293d4843cbf1dc31e47e556d292",
+    "audit_comparisons.csv": "ecbb141021904425044b78d8aa27a4950b6f1a622397ce24627328db4637e8ba"
+  }
+}

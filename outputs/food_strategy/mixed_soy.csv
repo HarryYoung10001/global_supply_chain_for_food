@@ -1,0 +1,2 @@
+﻿case,category,crop,players,objective,regime,rep,status,A_mix,B_mix,regret,local,g,no_lgain,no_gharm,no_rep,share_lgain,share_gharm,share_rep
+soy_30_37_180,tight,soy,CHN|GBR,terminal,NE,-1,mixed,"[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9342240310835623, 0.0, 0.0, 0.06577596891643761]","[0.8696885679413111, 0.0, 0.0, 0.0, 0.0, 0.0, 0.13031143205868895, 0.0, 0.0, 0.0]",0.0,5.2592999629028e-07,2.2522372218821926e-05,3.536291991983232e-05,-1.5034806714803952e-05,False,7.1481401349717724e-09,-9.705889029011036e-07,False

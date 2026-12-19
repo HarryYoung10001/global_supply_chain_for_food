@@ -1,0 +1,9 @@
+﻿from_goal,to_goal,indicator,less,more,mean,median
+raw,terminal,global_terminal_t,157,167,-9.657477043195492,0.0
+raw,terminal,local_terminal_t,43,5,-0.22982240921192118,-0.0021730594274995824
+raw,terminal,global_raw_t,67,67,-5.802855214547383,0.0
+raw,terminal,local_raw_t,18,48,45.27219863372657,0.0
+prod,terminal,global_terminal_t,85,38,-2.4754063418857664,0.0
+prod,terminal,local_terminal_t,20,0,-0.11244448750331527,0.0
+prod,terminal,global_raw_t,30,29,26.146867009828433,0.0
+prod,terminal,local_raw_t,13,10,0.7466698789936477,0.0
