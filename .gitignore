@@ -1,4 +1,4 @@
-# Publish the atlas only. Keep other local projects and notes outside Git.
+# Keep local source materials private. Only expose the project files listed here.
 /*
 !/.gitignore
 !/.gitattributes
@@ -7,6 +7,9 @@
 !/data/
 /data/*
 !/data/fabio_2013/
+# Unpublished FABIO v2 beta - local use only
+/data/fabio_v2_beta/
+fabio_v2_beta*.zip
 !/outputs/
 /outputs/*
 !/outputs/food_network.html
@@ -22,3 +25,33 @@ __pycache__/
 *.pyc
 .env*
 node_modules/
+
+# Local course collaboration materials
+/scripts/food/edge_rankings/
+
+# Robustness study. Keep data, detailed results and build files local.
+!/robustness/
+/robustness/*
+!/robustness/README.md
+!/robustness/requirements.txt
+!/robustness/scripts/
+/robustness/scripts/*
+!/robustness/scripts/*.py
+
+# Publication files only. The paper compiles without access to the beta tables.
+!/paper/
+/paper/*
+!/paper/写作大纲.md
+!/paper/paper.tex
+!/paper/paper.pdf
+!/paper/preamble.tex
+!/paper/references.bib
+!/paper/sections/
+/paper/sections/*
+!/paper/sections/*.tex
+!/paper/figures/
+/paper/figures/*
+!/paper/figures/04_network_views.png
+!/paper/figures/structure.pdf
+!/paper/figures/ranking.pdf
+!/paper/figures/severity.pdf

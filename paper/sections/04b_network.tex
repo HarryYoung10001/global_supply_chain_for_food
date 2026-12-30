@@ -1,0 +1,35 @@
+% !TeX root = ../paper.tex
+% 王疆越 | 网络构建与展示
+\subsection{Network Construction}\label{sec:construction}
+\noindent\textbf{1.\quad 产品节点与工序节点}\par\nobreak
+本文构建的网络包含产品节点与工序节点。产品节点由地区和产品共同确定，工序节点由地区和生产活动共同确定。国家标明节点所属的地域，只有在按国家汇总时才将本地节点合并。工序节点将分配到该工序的原料转化为一种或多种产品，本身不持有独立库存。粮食、油脂和肉类按吨计，活畜和家禽按头或只计。不同单位通过缺口率衔接。
+
+\par\medskip\noindent\textbf{2.\quad 三类有向边及其经济含义}\par\nobreak
+国际贸易边连接不同地区的同一种产品，投入边从产品指向工序，产出边从工序指向产品。贸易层和生产层共享产品节点，进口原料由此进入本地生产，加工品也可以重新进入国际贸易\cite{laber2023}。例如，原料在甲地生产，在乙地加工，成品在丙地食用，整条路径包含一次生产和两次跨境。
+
+v2 的使用表已同时标记原料来源地与工序所在地。两者不同时，我们把这笔投入理解为先跨境、再投入当地工序，计算中保留来源标签，同一笔货物只计一次。最终需求表中的产地与食用地不同也计一次跨境。表~\ref{tab:food04-edges} 列出三类关系在模拟中的用途。
+
+\begin{table}[!htbp]
+\centering
+\caption{三类有向边在减供模拟中的作用}\label{tab:food04-edges}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+边的类型 & 方向 & 用于核算的基准信息\\
+\midrule
+国际贸易边 & 产品 $\to$ 异地同种产品 & 产地、交付地与交付量，标记一次跨境\\
+投入边 & 产品 $\to$ 当地工序 & 各来源投入占该工序总投入的份额\\
+产出边 & 工序 $\to$ 当地产品 & 该工序占同地该产品总供给的份额\\
+\bottomrule
+\end{tabular*}
+\datasource{本组根据 FABIO v2 beta 使用表、供给表和最终需求表整理。跨境投入的来源信息已包含在投入权重中，计算时不再额外乘以进口份额。}
+\end{table}
+
+\par\medskip\noindent\textbf{3.\quad 网络的可视化呈现}\par\nobreak
+图~\ref{fig:food04-views} 从四个角度展示同一网络。单品进口图显示特定产品的跨境流向，全球贸易图将同一地区的节点合并，生产网络图按产品与工序类别汇总，全网干预视图保留地区、产品和工序之间的联系。聚合视图用来读图，模拟始终保留产地和用途标签。
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.86\linewidth]{04_network_views.png}
+  \caption{全球粮食供应链网络的不同视图}\label{fig:food04-views}
+  \datasource{本组\href{https://harryyoung10001.github.io/global_supply_chain_for_food/}{全球粮食供应链图谱}，基于 FABIO 2013。左上、右上、左下和右下依次展示单品进口、全球贸易、生产工序和局部干预。本图只展示部分连线。}
+\end{figure}

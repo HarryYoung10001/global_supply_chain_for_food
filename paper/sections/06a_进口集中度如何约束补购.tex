@@ -1,0 +1,8 @@
+% !TeX root = ../paper.tex
+\subsection{进口集中度如何约束补购}
+第~\ref{sec:metrics} 节的来源份额可以直接用于判断补购是否足以弥补断供。路线 $e$ 的受阻量为 $\delta q_e$，其余境外来源合计最多能多供应 $\lambda(Q_e-q_e)$。用 $[x]_+=\max(x,0)$ 表示正部，买方未补足的原料数量为
+\begin{equation}\label{eq:threshold}
+ u_e=[\delta q_e-\lambda(Q_e-q_e)]_+,\qquad
+ u_e>0\quad\Longleftrightarrow\quad p_e>\frac{\lambda}{\delta+\lambda}.
+\end{equation}
+在减供 20\%、备用 10\% 时，受阻来源原先占该市场进口量的份额超过三分之一，就会留下缺口。92,938 条候选路线年度记录中，21,737 条超过这一界限。门槛随参数变化，备用量是研究者设定的情景参数，年度流量表没有记录闲置产能。若多名买方同时争取有限货源，低于门槛也可能补不齐。

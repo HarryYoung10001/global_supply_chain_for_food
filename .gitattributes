@@ -3,6 +3,8 @@
 /outputs/food_network.html -text
 *.zip binary
 *.png binary
+/paper/*.pdf binary
+/paper/figures/*.pdf binary
 # Preserve byte-for-byte study results for the SHA-256 manifest.
 /outputs/food_strategy/*.csv -text
 /outputs/food_strategy/*.json -text

@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+% 社会与经济网络导论 | 2026 秋季 | 主文档
+% 在 PKUTeX 中选择 XeLaTeX。日常写作请直接打开 sections/ 下的对应文件。
+% 按飞书 Report 排序。含多人分工的节通过子文件组织，不强制分页。
+% 写作大纲.md 给出章节目标、分工和本地模拟表。使用 XeLaTeX、BibTeX。
+\documentclass[UTF8,a4paper,zihao=5,linespread=1,fontset=fandol]{ctexart}
+\input{preamble}
+\usepackage{gbt7714}
+\samplefalse
+
+\newcommand{\papertitle}{How Does Trade–Production Coupling Affect Supply Chain Robustness?}
+\newcommand{\authors}{谭毓鑫\qquad 王疆越\qquad 游皓宇}
+\hypersetup{pdftitle={\papertitle},pdfsubject={社会与经济网络导论}}
+
+\begin{document}
+\papertitleblock
+
+% 摘要不编号，执笔人待定。
+\input{sections/00_abstract}
+
+% 1–3 游皓宇
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_plan}
+
+% 4 王疆越负责数据与建图，谭毓鑫负责整体指标。
+\input{sections/04_data_network}
+% 5 王疆越负责干预定义与结果，游皓宇负责模拟。
+\input{sections/05_intervention_results}
+% 6 谭毓鑫和王疆越共同执笔。
+\input{sections/06_economic_analysis}
+% 7 谭毓鑫负责当前结论，游皓宇负责局限与未来计划。
+\input{sections/07_conclusion}
+
+% 以下不占用正文章节编号。小组分工放在参考文献之前。
+\input{sections/statements}
+% gbt7714 自 v2.2 起改用 numeric，兼容旧版 TeX Live。
+\IfPackageAtLeastTF{gbt7714}{2026/05/03}
+  {\bibliographystyle{gbt7714-numeric}}
+  {\bibliographystyle{gbt7714-numerical}}
+\bibliography{references}
+\end{document}

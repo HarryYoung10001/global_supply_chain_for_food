@@ -1,0 +1,7 @@
+# Tested with Python 3.12.8
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+rdata==1.1.0
+pyarrow==21.0.0
+matplotlib==3.9.2

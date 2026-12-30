@@ -1,0 +1,26 @@
+% !TeX root = ../paper.tex
+% 王疆越 | 名单统一放回完整网络评价
+\subsection{Critical Nodes}\label{sec:nodes}
+同一商品年度内有 $n$ 个候选产地，各模型分别选出损失最大的 $k=\lceil n/10\rceil$ 个。记模型 $G$ 的名单为 $S_G$，并列时等概率入选。用完整模型评价所有名单，关键节点损失捕获率定义为
+\begin{equation}\label{eq:capture}
+ C_G=\frac{\sum_{i\in S_G}F_i}{\sum_{i\in S_F}F_i}.
+\end{equation}
+两份名单即使不同，只要涉及的损失相近，捕获率也会接近 100\%。
+
+若 $A_i>A_j$，由式~\eqref{eq:mixed}，完整模型将 $j$ 排在 $i$ 之前的充要条件为
+\begin{equation}\label{eq:reversal}
+ M_j-M_i>A_i-A_j .
+\end{equation}
+由此可见，漏算总量决定损失估计偏差，两个节点漏算量之差才可能反转排序。例如，对所有产地都有 $M_i=cA_i$ 且 $c>0$ 时，漏算比例为 $c/(1+c)$，所有产地的次序却保持不变。
+
+表~\ref{tab:reference} 第二行中，合并模型的平均捕获率为 98.94\%。漏算超过 5\% 的 259 组中，仅 34 组的捕获率低于 95\%，这 34 组集中于 4 类商品。单按原料交付量排序也能捕获 97.21\%，说明规模本身已包含大量信息。另有 56 组缺少直接食用，贸易单层对所有候选产地给出相同分数。剔除这部分后，贸易单层的捕获率从 87.04\% 升至 93.16\%。
+
+\par\newpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.97\linewidth]{ranking.pdf}
+\caption{商品内的估计误差与跨商品的全网鲁棒性曲线}\label{fig:ranking}
+\datasource{本组基于 FABIO v2 beta 的模拟。左图为 722 组商品内比较。右图每年合并所有达标产地商品节点，被选节点同时减供 20\%，保留率按 14 年等权平均。曲线越低，表示所选冲击造成的损失越大。}
+\end{figure}
+
+图~\ref{fig:ranking} 右图进一步考察系统功能。每年从非 ROW 且年交付量至少 1 万吨的初级品节点中选取一成，同时削减其交付量的 20\%。随机选择时，全球最终食用供应的期望保留率为 98.06\%。按贸易、生产、合并和完整网络选点时，平均保留率分别为 86.54\%、84.63\%、84.45\% 和 84.31\%。这里所有冲击均在完整网络上评价，差异来自所选节点。

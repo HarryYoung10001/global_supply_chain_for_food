@@ -1,0 +1,47 @@
+% !TeX root = paper.tex
+% 全文格式集中在这里修改。五号字、单倍行距由 paper.tex 的文档类选项指定。
+\usepackage[margin=25mm,headheight=15pt,headsep=11pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,caption,fancyhdr,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[section]{placeins}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\newif\ifsample
+\definecolor{accent}{HTML}{822339}
+\definecolor{ink}{HTML}{42484E}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}社会与经济网络导论\quad 2026 年秋季}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% 正文章节为 1、2、3，子节为 4.1、4.2 等。标签由各个章节文件管理。
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\ctexset{
+  section={format={\raggedright\heiti\bfseries\zihao{4}},name={,},number=\arabic{section},
+    aftername=\hspace{.65em},beforeskip=11pt,afterskip=5pt,afterindent=true},
+  subsection={format={\raggedright\heiti\bfseries\zihao{-4}},name={,},number=\thesection.\arabic{subsection},
+    aftername=\hspace{.6em},beforeskip=7pt,afterskip=4pt,afterindent=true}
+}
+\newcommand{\papertitleblock}{%
+  \begingroup
+  \centering
+  {\heiti\zihao{2}\papertitle\par}
+  \vspace{7pt}
+  {\zihao{-4}\authors\par}
+  \endgroup
+  \vspace{9pt}
+}
+\graphicspath{{figures/}{./}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\bibsep}{3pt}
+\setlength{\textfloatsep}{9pt}
+\setlength{\intextsep}{8pt}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=normalsize,labelfont=bf,labelsep=quad,skip=4pt}
+\newcommand{\datasource}[1]{\par\smallskip{\raggedright\noindent\small\color{ink}数据来源\quad #1\par}}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom

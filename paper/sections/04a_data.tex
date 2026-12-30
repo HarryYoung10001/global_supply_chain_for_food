@@ -1,0 +1,35 @@
+% !TeX root = ../paper.tex
+% 王疆越 | 数据范围与口径，保留原稿的三表对应关系。
+\subsection{Data Sources}\label{sec:data}
+食品与农业生物质投入产出数据库（Food and Agriculture Biomass Input--Output Database，FABIO）记录农产品的生产、加工、贸易与使用\cite{bruckner2019}。经 Martin Bruckner 许可，我们使用 FABIO v2 beta 的 2010--2023 年实物表，逐年构建 14 张网络。每年包含 181 个地区、123 种商品和 119 类工序。表~\ref{tab:food04-fabio} 说明三张表如何确定网络路径和最终用途。
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+  \captionsetup{type=table}
+  \centering
+  \caption{FABIO 基础表与网络要素的对应关系}
+  \label{tab:food04-fabio}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.17}
+  \begin{tabular}{@{}p{0.20\linewidth}p{0.33\linewidth}p{\dimexpr0.47\linewidth-4\tabcolsep\relax}@{}}
+    \toprule
+    \textbf{基础表} & \textbf{记录的实物关系} & \textbf{在网络中的用途} \\
+    \midrule
+    供给表\newline Supply Table
+      & 各地区的生产工序分别生产哪些产品、产出多少。
+      & 确定工序指向产品的产出边，识别同一工序的多种产出。 \\
+    \addlinespace[3pt]
+    使用表\newline Use Table
+      & 不同来源地的产品由哪个地区的何种工序使用、投入多少。
+      & 确定产品指向工序的投入边，并识别中间使用涉及的跨境流量。 \\
+    \addlinespace[3pt]
+    最终需求表\newline Final Demand Table
+      & 不同来源地的产品在各目的地进入哪些最终用途、数量多少。
+      & 补充跨境最终需求，区分生产投入与其他去向。 \\
+    \bottomrule
+  \end{tabular}
+  \datasource{根据 FABIO 核算方法\cite{bruckner2019}及本组对 v2 beta 三张实物表的整理。}
+\end{minipage}
+\par\medskip
+计算食用供应时，只取最终需求表的 \texttt{food} 栏，排除库存、旅游及其他用途。原料的基准交付量则为工序使用量与直接食用交付量之和，含留种等投入。实物表反映年度分配，无法识别单批货物的实际去向。原有交互图谱使用 Laber 等公开的 2013 年输入\cite{laber2023}，仅用于展示网络关系。下文统计与冲击模拟均采用 v2 beta 的当年数据。
